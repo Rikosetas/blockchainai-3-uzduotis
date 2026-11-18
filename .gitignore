@@ -1,0 +1,26 @@
+# Priklausomybes - klonuojamos atskirai, nekeliamos i repozitorija
+deps/
+
+# Kompiliavimo rezultatai
+build/
+*.exe
+*.obj
+*.lib
+*.pdb
+*.ilk
+
+# Visual Studio
+.vs/
+*.user
+
+# Kurso medziaga (autoriu teises) - nekeliama i viesa repozitorija
+PRIVATE/
+*.pdf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Sisteminiai
+Thumbs.db
