@@ -162,6 +162,16 @@ namespace {
                    c_merkle::to_display( root ) == expected_display );
         }
 
+        {
+            const std::vector<std::string> regtest_102 = {
+                "a30d10fc7f1e4aa6cd53780a16b7547228f60b2f7ed5ca680b9cf7d800186834",
+                "7d5dc082354e142a9b761a111cf7e5acecddb6ed14be423f7aa243c316e16f78"
+            };
+
+            check( "regtest blokas 102: coinbase + mokejimas",
+                   c_merkle::to_display( c_merkle::root_from_display( regtest_102 ) ) == "7f73e4e7fecc53148fcef7ec5997e360d03c25ad8dd1959ae2bc7b4a3627a6a9" );
+        }
+
         std::cout << "\nIs viso: " << ( g_pass + g_fail )
                   << " | praejo: " << g_pass
                   << " | nepraejo: " << g_fail << "\n";
