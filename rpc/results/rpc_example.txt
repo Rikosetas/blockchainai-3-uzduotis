@@ -1,0 +1,8 @@
+stebejimo laikas: 2026-12-16T22:09:36+00:00
+chain: regtest
+blocks: 102
+headers: 102
+initialblockdownload: False
+programos versija: 320100 /Satoshi:32.1.0/
+rysiu: 0
+paskutinio bloko laikas: 2026-12-16T22:07:41+00:00

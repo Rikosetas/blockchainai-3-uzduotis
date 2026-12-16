@@ -1,0 +1,24 @@
+mokejimas 7d5dc082354e142a9b761a111cf7e5acecddb6ed14be423f7aa243c316e16f78 bloke 3ecdc6d6fdf60108085c999ff9f56198fc7ec04301fa53ef2ddb6c323c5d0744
+  ivestis 9d55fda9990df853214412f0e6ee15da1a67dd657b8f3baccb1f74ed88b8971b:0 = 5000000000 sat (is prevouts.json)
+  isvestis n=0: 4899999718 sat, witness_v0_keyhash, bcrt1qc3mpzw0u8lcmdsm5fl3umrh0wtpfnx6me75x8c
+  isvestis n=1: 100000000 sat, witness_v0_keyhash, bcrt1q3lxmu0xlcldzk2l7v3vstsh820qckplf6t89zd
+
+mokestis = 5000000000 - 4999999718 = 282 sat
+MIF gettransaction fee = 282 sat, sutampa: True
+tarifas = 282 / 141 vB = 2.00 sat/vB
+
+SegWit: mano regtest mokejimas
+  txid: 7d5dc082354e142a9b761a111cf7e5acecddb6ed14be423f7aa243c316e16f78
+  hash (wtxid): 777e69e744fd5e8a606e4c10342782474c200e771693d9d23c605bda8d402472
+  size 222, vsize 141, weight 561
+  base_size 113, total_size 222: weight = 3*113+222 = 561, vsize = ceil(561/4) = 141
+  sutampa su RPC: True
+  ivestis 0: scriptSig 0 B, txinwitness 2 elem.
+
+Legacy: paskaitos mainnet transakcija 0627052b...
+  txid: 0627052b6f28912f2703066a912ea577f2ce4da4caa5a5fbd8a57286c345c2f2
+  hash (wtxid): 0627052b6f28912f2703066a912ea577f2ce4da4caa5a5fbd8a57286c345c2f2
+  size 258, vsize 258, weight 1032
+  base_size 258, total_size 258: weight = 3*258+258 = 1032, vsize = ceil(1032/4) = 258
+  sutampa su RPC: True
+  ivestis 0: scriptSig 139 B, txinwitness 0 elem.
