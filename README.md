@@ -167,8 +167,9 @@ Patikra: `bitcoin-cli -chain=main getblockhash 100000`, tada `getblockheader` la
 [ OK ]   pakeitus lapa saknis pasikeicia
 [ OK ]   blokas 100000: vidine tvarka
 [ OK ]   blokas 100000: RPC merkleroot
+[ OK ]   regtest blokas 102: coinbase + mokejimas
 
-Is viso: 10 | praejo: 10 | nepraejo: 0
+Is viso: 11 | praejo: 11 | nepraejo: 0
 ```
 
 Papildomas testas `regtest blokas 102: coinbase + mokejimas` skaiciuoja 2 dalyje sukurto
@@ -200,7 +201,16 @@ merkle/
 (`src/impl/bitcoin/`, zyma `a3-merkle`). Jis skaiciuoja Merkle sakni su SHA256d ir Bitcoin baitu
 tvarka bloko 100000 ir savo regtest bloko 102 txid, o tuos pacius txid per savo maisa parodo,
 kad mokomosios maisos saknis yra visai kita. Savos maisos rezimas ir zymos `v0.1`-`v0.4`
-nepakeisti.
+nepakeisti, o esami 2 darbo testai po pakeitimo praeina 73 / 73.
+
+```
+Bitcoin SHA256d Merkle saknis
+
+mainnet blokas 100000 : f3e94742aca4b5ef85488dc37c06c3282295ffec960994b2c0d5ac2a25a95766  sutampa
+regtest blokas 102    : 7f73e4e7fecc53148fcef7ec5997e360d03c25ad8dd1959ae2bc7b4a3627a6a9  sutampa
+
+tie patys 100000 txid su myhash v0.2 : a22c878e34d932cbe732a9db08813db365fb9c584821b36f9a311297a4667295
+```
 
 ### Apribojimai
 
