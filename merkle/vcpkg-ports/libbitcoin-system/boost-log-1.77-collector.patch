@@ -1,0 +1,74 @@
+diff --git a/include/bitcoin/system/log/file_collector.hpp b/include/bitcoin/system/log/file_collector.hpp
+index 0a312ec..2703c27 100644
+--- a/include/bitcoin/system/log/file_collector.hpp
++++ b/include/bitcoin/system/log/file_collector.hpp
+@@ -67,9 +67,13 @@ public:
+     //! The function stores the specified file in the storage
+     void store_file(boost::filesystem::path const& src_path) override;
+ 
++    //! The function checks if the specified path refers to a stored file
++    bool is_in_storage(boost::filesystem::path const& src_path) const override;
++
+     //! Scans the target directory for the files that have already been stored
+-    uintmax_t scan_for_files(boost::log::sinks::file::scan_method method,
+-        boost::filesystem::path const& pattern, unsigned int* counter) override;
++    boost::log::sinks::file::scan_result scan_for_files(
++        boost::log::sinks::file::scan_method method,
++        boost::filesystem::path const& pattern) override;
+ 
+     //! The function updates storage restrictions
+     void update(size_t max_size, size_t min_free_space, size_t max_files);
+diff --git a/src/log/file_collector.cpp b/src/log/file_collector.cpp
+index ef01390..afbf817 100644
+--- a/src/log/file_collector.cpp
++++ b/src/log/file_collector.cpp
+@@ -356,11 +356,33 @@ void file_collector::store_file(filesystem::path const& src_path)
+ }
+ 
+ 
++//! The function checks if the specified path refers to a stored file
++bool file_collector::is_in_storage(filesystem::path const& src_path) const
++{
++    boost::system::error_code ec;
++    const filesystem::path file_name = src_path.filename();
++    const filesystem::path target = storage_dir_ / file_name;
++
++    if (!filesystem::is_regular_file(target, ec) || ec)
++        return false;
++
++    const filesystem::path source_dir = src_path.has_parent_path() ?
++        filesystem::absolute(src_path.parent_path(), base_path_) : base_path_;
++
++    const bool equivalent = filesystem::equivalent(source_dir / file_name,
++        target, ec);
++
++    return !ec && equivalent;
++}
++
+ //! Scans the target directory for the files that have already been stored
+-uintmax_t file_collector::scan_for_files(
++boost::log::sinks::file::scan_result file_collector::scan_for_files(
+     boost::log::sinks::file::scan_method method,
+-    filesystem::path const& pattern, unsigned int* counter)
++    filesystem::path const& pattern)
+ {
++    boost::log::sinks::file::scan_result result;
++    unsigned int next_counter = 0;
++    unsigned int* counter = &next_counter;
+     uintmax_t file_count = 0;
+     if (method != boost::log::sinks::file::no_scan)
+     {
+@@ -430,7 +452,12 @@ uintmax_t file_collector::scan_for_files(
+         }
+     }
+ 
+-    return file_count;
++    result.found_count = file_count;
++
++    if (counter && next_counter > 0)
++        result.last_file_counter = next_counter - 1;
++
++    return result;
+ }
+ 
+ 

@@ -20,3 +20,5 @@ data/dataset.txt text eol=lf
 *.sln     text eol=crlf
 *.vcxproj text eol=crlf
 *.filters text eol=crlf
+
+*.patch text eol=lf

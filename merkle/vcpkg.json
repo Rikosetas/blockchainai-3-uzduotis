@@ -1,0 +1,8 @@
+{
+  "name": "merkle",
+  "version-string": "a3-merkle",
+  "dependencies": [
+    "libbitcoin-system"
+  ],
+  "builtin-baseline": "ec12d917a85839741f8345905f71b3e7f56d9ddc"
+}

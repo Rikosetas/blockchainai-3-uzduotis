@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="app">
+      <UniqueIdentifier>{5817DCD6-122F-4019-BAFF-7C376EB05A6D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="impl">
+      <UniqueIdentifier>{9ECE6535-E4F9-46ED-BFE3-7FE9431BD796}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="impl\merkle">
+      <UniqueIdentifier>{4661EE71-89DE-4E9A-AB69-3064FFC59C1D}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\app\main\main.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\impl\merkle\merkle.cpp">
+      <Filter>impl\merkle</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\includes.hpp" />
+    <ClInclude Include="..\..\src\impl\merkle\merkle.hpp">
+      <Filter>impl\merkle</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

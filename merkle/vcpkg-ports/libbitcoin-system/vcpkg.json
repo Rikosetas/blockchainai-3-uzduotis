@@ -1,0 +1,47 @@
+{
+  "name": "libbitcoin-system",
+  "version": "3.8.0",
+  "description": "Bitcoin cross-platform C++ development toolkit, v3.8.0 release",
+  "homepage": "https://github.com/libbitcoin/libbitcoin-system",
+  "license": "AGPL-3.0-or-later",
+  "supports": "windows & static",
+  "dependencies": [
+    "boost-algorithm",
+    "boost-array",
+    "boost-asio",
+    "boost-bind",
+    "boost-date-time",
+    "boost-filesystem",
+    "boost-format",
+    "boost-functional",
+    "boost-interprocess",
+    "boost-intrusive",
+    {
+      "name": "boost-iostreams",
+      "default-features": false
+    },
+    "boost-lexical-cast",
+    {
+      "name": "boost-locale",
+      "default-features": false
+    },
+    "boost-log",
+    "boost-move",
+    "boost-multiprecision",
+    "boost-optional",
+    "boost-program-options",
+    "boost-range",
+    "boost-regex",
+    "boost-scope-exit",
+    "boost-smart-ptr",
+    "boost-spirit",
+    "boost-system",
+    "boost-thread",
+    "boost-throw-exception",
+    "secp256k1",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-# Priklausomybes - klonuojamos atskirai, nekeliamos i repozitorija
-deps/
+# Priklausomybes - vcpkg diegia pagal merkle/vcpkg.json
+vcpkg_installed/
 
 # Kompiliavimo rezultatai
 build/
