@@ -22,3 +22,6 @@ data/dataset.txt text eol=lf
 *.filters text eol=crlf
 
 *.patch text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.cmake text eol=lf
