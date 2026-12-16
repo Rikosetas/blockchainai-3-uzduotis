@@ -1,0 +1,13 @@
+# 2026-12-16T22:07:27Z  bitcoin-cli -rpcwallet=MIF getbalances
+{
+  "mine": {
+    "trusted": 50.00000000,
+    "untrusted_pending": 0.00000000,
+    "immature": 5000.00000000,
+    "nonmempool": 0.00000000
+  },
+  "lastprocessedblock": {
+    "hash": "2d515019aac5262ea92ec96e1be2bade78368daa545dc07e438d441aef62b93d",
+    "height": 101
+  }
+}

@@ -1,0 +1,34 @@
+# 2026-12-16T22:07:27Z  bitcoin-cli -rpcwallet=student gettransaction 7d5dc082354e142a9b761a111cf7e5acecddb6ed14be423f7aa243c316e16f78
+{
+  "amount": 1.00000000,
+  "confirmations": 0,
+  "trusted": false,
+  "txid": "7d5dc082354e142a9b761a111cf7e5acecddb6ed14be423f7aa243c316e16f78",
+  "wtxid": "777e69e744fd5e8a606e4c10342782474c200e771693d9d23c605bda8d402472",
+  "alternate_wtxids": [
+  ],
+  "walletconflicts": [
+  ],
+  "mempoolconflicts": [
+  ],
+  "time": 1797458847,
+  "timereceived": 1797458847,
+  "details": [
+    {
+      "address": "bcrt1q3lxmu0xlcldzk2l7v3vstsh820qckplf6t89zd",
+      "parent_descs": [
+        "wpkh([3c078b69/84h/1h/0h]tpubDCCMw1YAAiBJj7e1NeGgk7S1Gt1yEeAwDTuoybpQecsAMW28yweF7EfLVWPhE7aUJrXwtGPvtXoaWHfFT6sJksASqXcBHBJG6NfC96pbZAP/0/*)#dln2dkx2"
+      ],
+      "category": "receive",
+      "amount": 1.00000000,
+      "label": "payment",
+      "vout": 1,
+      "abandoned": false
+    }
+  ],
+  "hex": "020000000001011b97b888ed741fcbac3b8f7b65dd671ada15eee6f012442153f80d99a9fd559d0000000000fdffffff02e60f102401000000160014c4761139fc3ff1b6c3744fe3cd8eef72c2999b5b00e1f505000000001600148fcdbe3cdfc7da2b2bfe645905c2e753c18b07e90247304402205eed57d7b021880b51f172e4d4a2df6a375ed976b0d9f89429df6afa120b8f7e0220559a8c1f105be1c2ee92635c35a7a486d1592da37038186d0dbba91ec1eca6490121026b2858c180c553672a3c66226b23faece42cd2ca87aefa2a71f509da6235cea162000000",
+  "lastprocessedblock": {
+    "hash": "2d515019aac5262ea92ec96e1be2bade78368daa545dc07e438d441aef62b93d",
+    "height": 101
+  }
+}
