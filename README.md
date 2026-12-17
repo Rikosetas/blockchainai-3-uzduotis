@@ -123,8 +123,7 @@ todel witness duomenys (`wtxid`) cia neitraukiami.
 
 ### Diegimas ir patikra
 
-Oficialus `bitcoin-32.1-win64.zip` is `https://bitcoincore.org/bin/bitcoin-core-32.1/`
-(32.2 tuo metu buvo tik kandidatas `rc1`).
+Oficialus `bitcoin-32.1-win64.zip` is `https://bitcoincore.org/bin/bitcoin-core-32.1/`.
 
 | Patikra | Rezultatas |
 |---|---|
