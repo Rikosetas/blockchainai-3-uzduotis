@@ -16,125 +16,49 @@ python-bitcoinlib 0.12.2.
 
 ## 1 dalis. Merkle medis su Libbitcoin
 
-Paskaitos `create_merkle( )` pavyzdys pritaikytas pasirinktai Libbitcoin versijai ir
-patikrintas pagal mainnet bloka 100000.
+Paskaitos `create_merkle( )` pavyzdys pritaikytas Libbitcoin versijai v3.8.0 ir patikrintas
+pagal mainnet bloka 100000.
 
-### Pasirinkta aplinka
+### Aplinka
 
 | | |
 |---|---|
-| Biblioteka | `libbitcoin-system`, zyma **v3.8.0** |
-| Commit | `b60f86ff4ea5ee2c83b2b2cabb4aeed86bb4e69d` (2023-08-17) |
-| Kompiliatorius | MSVC 19.42.34436, toolset v143 (Visual Studio 2022 Community) |
-| Standartas | C++14 |
-| Paketu tvarkykle | vcpkg 2025-07-21, manifestas `merkle/vcpkg.json`, triplet `x64-windows-static` |
-| vcpkg baseline | `ec12d917a85839741f8345905f71b3e7f56d9ddc` |
-| Boost | 1.86.0 (is baseline) |
-| secp256k1 | vcpkg `secp256k1` 2022-07-11, bitcoin-core commit `3efeb9da` |
+| Biblioteka | `libbitcoin-system` v3.8.0, commit `b60f86ff4ea5ee2c83b2b2cabb4aeed86bb4e69d` |
+| Kompiliatorius | Visual Studio 2022 (MSVC v143), C++14 |
+| Priklausomybes | vcpkg is `C:\vcpkg`: Boost 1.86, secp256k1 |
 
-**Kodel ne `master`.** Dabartinis `master` (v4) yra C++20 ir turi tik `builds/msvc/vs2026`
-sprendima, o aplinkoje yra Visual Studio 2022. `v3.8.0` yra C++11/14 kodas ir kompiliuojasi
-su VS 2022.
+Pasirinkta v3.8.0, nes naujausia Libbitcoin versija reikalauja C++20 ir Visual Studio 2026.
+Paskaitos pavyzdys su ja veikia beveik be pakeitimu: skiriasi tik antraste
+(`<bitcoin/system.hpp>` vietoje `<bitcoin/bitcoin.hpp>`).
 
-**Kodel Boost 1.86.** vcpkg neturi libbitcoin porto, o naujausia vcpkg Boost versija (1.88)
-nebeturi `boost::asio::io_service` ir `tcp::resolver::query` - jie pasalinti 1.87 versijoje,
-o v3.8.0 juos naudoja (`include/bitcoin/system/utility/asio.hpp`). Todel manifeste prisegtas
-`builtin-baseline` - paskutinis vcpkg commit pries Boost 1.87 atnaujinima. Taip visi Boost
-portai yra tos pacios 1.86.0 versijos.
+vcpkg neturi Libbitcoin paketo, todel projekte yra jo receptas `merkle/vcpkg-ports/libbitcoin-system`.
+Pagal ji vcpkg pats parsiuncia oficialu Libbitcoin koda is GitHub ir sukompiliuoja. Du mazi
+pataisymai (`.patch`) tik pritaiko sena Libbitcoin koda prie naujesnio Boost; Merkle skaiciavimo
+jie neliecia.
 
-### Kaip gaunama biblioteka
+### Kompiliavimas ir paleidimas
 
-`merkle/vcpkg-ports/libbitcoin-system` yra vietinis vcpkg overlay portas, ijungtas
-`merkle/vcpkg-configuration.json`:
-
-| Failas | Paskirtis |
-|---|---|
-| `vcpkg.json` | versija 3.8.0, Boost moduliai ir `secp256k1` kaip priklausomybes |
-| `portfile.cmake` | `vcpkg_from_git` parsiuncia tikslu commit `b60f86ff...` ir uzdeda du patch |
-| `CMakeLists.txt` | statine biblioteka is visu `src/*.cpp` ir `src/*.c` |
-| `boost-log-1.77-collector.patch` | `log/file_collector` pritaikytas Boost.Log 1.77+ sasajai |
-| `boost-interprocess-file-lock.patch` | `unicode/file_lock.hpp` pritaikytas Boost.Interprocess 1.86 |
-
-v3.8.0 rasyta Boost 1.72 laikais, o Boost 1.86 du dalykai pasikeite. Patch tik pritaiko
-sasajas, Merkle skaiciavimo kodo neliecia:
-
-| Patch | Kas pasikeite Boost | Kas pakeista |
-|---|---|---|
-| collector | 1.77: `collector::scan_for_files( method, pattern )` grazina `scan_result`, atsirado grynai virtualus `is_in_storage( )` | perrasomo metodo signatura, `scan_result` uzpildomas is tu paciu skaiciavimu, pridetas `is_in_storage( )` |
-| file_lock | pasalinta vidine antraste `detail/posix_time_types_wrk.hpp`; `interprocess_security_attributes` tapo `typedef` | antraste pakeista viesomis, pasalinta pasikartojanti `CreateFileW` deklaracija (ja jau duoda `windows.h`) |
-
-Savas `CMakeLists.txt` naudojamas, nes v3.8.0 `builds/cmake` priklausomybes iesko per
-`pkg-config`, kurio Windows aplinkoje nera. Nustatymai paimti is v3.8.0 `builds/msvc`:
-C++14, be `/permissive-` (`src/unicode/unicode.cpp:668` priskiria `char` i `char*`),
-`BC_STATIC`, `UNICODE`, `NOMINMAX`, `WIN32_LEAN_AND_MEAN`, `/Zc:__cplusplus`.
-`WITH_ICU` neapibreziamas: ICU reikalingas tik BIP39 slaptafrazes normalizavimui, ne Merkle medziui.
-
-### API pritaikymas
-
-Paskaitos pavyzdys yra legacy Libbitcoin. Realus skirtumas v3.8.0 atveju yra **vienas**:
-
-| | Legacy | v3.8.0 |
-|---|---|---|
-| Antraste | `<bitcoin/bitcoin.hpp>` | `<bitcoin/system.hpp>` |
-| Erdve | `bc::` | `bc::` (nepakito) |
-
-Katalogai perkelti i `include/bitcoin/system/`, bet vardu erdve liko `libbitcoin`;
-`bc::system::` atsiranda tik v4. Todel `bc::hash_list`, `bc::hash_digest`, `bc::null_hash`,
-`bc::hash_size`, `bc::data_chunk`, `bc::serializer`, `bc::bitcoin_hash`,
-`bc::encode_base16` veikia be pakeitimu.
-
-Papildomai naudojami `bc::decode_hash` ir `bc::encode_hash` - jie dekoduoja ir koduoja
-hex su baitu apvertimu, t. y. vercia tarp RPC rodymo ir vidines tvarkos.
-
-### Realizuotos taisykles
-
-1. **Lapai yra txid baitu tvarka.** RPC rodomas hex dekoduojamas i 32 baitus ir
-   apverciamas (`bc::decode_hash`). ASCII hex tekstas nejungiamas.
-2. **Tevas** - du 32 baitu vaikai jungiami serializatoriumi i tikslius 64 baitus ir
-   maisomi SHA256d (`bc::bitcoin_hash`); saknis yra 32 baitai.
-3. **Neporinis mazgas dubliuojamas kiekviename lygyje**, ne tik paskutiniame.
-   Vienas lapas jau yra saknis.
-4. **Galutine saknis apverciama** palyginimui su RPC `merkleroot` (`bc::encode_hash`).
-
-Tuscias sarasas grazina `bc::null_hash`. Tai mokomoji reiksme: tikras Bitcoin blokas
-visada turi coinbase. Skaiciuojama is `txid`, ne is `wtxid`.
-
-### Kompiliavimas
-
-Reikia vcpkg su `vcpkg integrate install` (sioje aplinkoje `C:\vcpkg`). Projekte ijungtas
-manifesto rezimas, todel pirmas Build pats paleidzia `vcpkg install` ir priklausomybes
-sudeda i `merkle/vcpkg_installed/`. Pirmas kartas trunka ilgai, nes kompiliuojami Boost
-moduliai ir libbitcoin; veliau naudojamas vcpkg dvejetainis podelis.
-
-Tas pats be Visual Studio:
+Visual Studio atidaryti `merkle/merkle.sln`, pasirinkti `Release|x64` ir Build. Pirma karta
+vcpkg pats idiegia priklausomybes, tai uztrunka. Programa atsiranda
+`merkle/build/x64/Release/merkle.exe`.
 
 ```
-cd merkle
-vcpkg install --triplet x64-windows-static --x-install-root=vcpkg_installed\x64-windows-static
+merkle.exe                    mainnet blokas 100000 su tarpiniais lygiais
+merkle.exe --test             testai
+merkle.exe --txid <hex> ...   savas txid sarasas
 ```
 
-Programa: Visual Studio 2022 atidaryti `merkle/merkle.sln`, pasirinkti `Debug|x64` arba
-`Release|x64` ir Build. Rezultatas: `merkle/build/x64/<konfiguracija>/merkle.exe`.
+### Kaip skaiciuojama
 
-| Konfiguracija | Paskirtis |
-|---|---|
-| `Debug` | `/Od` ir pilna derinimo informacija: galima statyti breakpoint `merkle.cpp` ir zingsniuoti per `create( )` lygius. |
-| `Release` | `/O2`, galutiniai rezultatai. |
+1. Kiekvienas txid is RPC rodomo hex paverciamas i 32 baitus ir apverciamas: RPC maisas rodo
+   atvirkstine tvarka.
+2. Du gretimi mazgai sujungiami i 64 baitus ir maisomi SHA256d (du kartus SHA256).
+3. Jei lygyje nelyginis mazgu skaicius, paskutinis dubliuojamas. Tai daroma kiekviename lygyje.
+4. Galutine saknis vel apverciama, kad butu galima palyginti su RPC `merkleroot`.
 
-vcpkg kiekvienai konfiguracijai susieja atitinkama bibliotekos varianta: `Debug` - `/MTd`
-derinimo versija, todel galima zingsniuoti ir i libbitcoin funkcijas; `Release` - `/MT`.
-Libbitcoin ir Boost antrastes itrauktos kaip isorines (`/external:W0`), todel `/W4` ispejimai
-rodomi tik programos kodui.
+Vienas lapas jau yra saknis. Tuscias sarasas grazina nulius (tikras blokas visada turi coinbase).
 
-### Paleidimas
-
-Is `merkle/build/x64/Release/` arba Visual Studio (Debugging -> Command Arguments):
-
-```
-merkle.exe            mainnet blokas 100000 su tarpiniais lygiais
-merkle.exe --test     testu rinkinys
-merkle.exe --txid <hex> --txid <hex> ...
-```
+Kodas: `merkle/src/impl/merkle/merkle.cpp`, testai: `merkle/src/app/main/main.cpp`.
 
 ### Rezultatas
 
@@ -151,8 +75,7 @@ Saknis, RPC merkleroot      : f3e94742aca4b5ef85488dc37c06c3282295ffec960994b2c0
 Sutampa                     : TAIP
 ```
 
-Patikra: `bitcoin-cli -chain=main getblockhash 100000`, tada `getblockheader` lauko
-`merkleroot` reiksme.
+Laukiama reiksme is `bitcoin-cli -chain=main getblockheader <bloko 100000 hash>` lauko `merkleroot`.
 
 ### Testai
 
@@ -172,40 +95,17 @@ Patikra: `bitcoin-cli -chain=main getblockhash 100000`, tada `getblockheader` la
 Is viso: 11 | praejo: 11 | nepraejo: 0
 ```
 
-Papildomas testas `regtest blokas 102: coinbase + mokejimas` skaiciuoja 2 dalyje sukurto
-bloko sakni is jo dvieju txid (coinbase `a30d10fc...` ir mokejimas `7d5dc082...`) ir lygina
-su `getblock` lauku `merkleroot` = `7f73e4e7fecc53148fcef7ec5997e360d03c25ad8dd1959ae2bc7b4a3627a6a9`.
-
-2 ir 3 lapu atvejai isvesti ranka tiesiogiai is `bc::bitcoin_hash`. 5 lapu atvejis
-lyginamas su **nepriklausoma rekursyvia realizacija** (`main.cpp`, `reference_root`) -
-ta pati klaida dviejose skirtingose realizacijose vienodai pasikartoti negali.
-
-### Sandara
-
-```
-merkle/
-  src/
-    includes.hpp                 bendros antrastes ir <bitcoin/system.hpp>
-    impl/merkle/merkle.hpp|cpp   c_merkle: create, leaves_from_display, to_display
-    app/main/main.cpp            CLI, testai, nepriklausoma atskaita
-  merkle.sln                     Visual Studio 2022 sprendimas
-  vcpkg.json                     priklausomybes ir vcpkg baseline
-  vcpkg-configuration.json       overlay portu katalogas
-  vcpkg-ports/libbitcoin-system  vcpkg overlay portas v3.8.0
-  vs/merkle/merkle.vcxproj       projektas: Debug|x64, Release|x64
-```
+5 lapu atvejis lyginamas su atskirai parasyta paprasta realizacija (`reference_root`), kad klaida
+nepasisleptu. Paskutinis testas naudoja 2 dalyje sukurta bloka: jo coinbase ir mokejimo txid duoda
+sakni `7f73e4e7...`, kuri sutampa su `getblock` `merkleroot`.
 
 ### Integracija i 2 darba
 
-2-ojo darbo repozitorijoje pridetas atskiras rezimas `grandine.exe --bitcoin`
-(`src/impl/bitcoin/`, zyma `a3-merkle`). Jis skaiciuoja Merkle sakni su SHA256d ir Bitcoin baitu
-tvarka bloko 100000 ir savo regtest bloko 102 txid, o tuos pacius txid per savo maisa parodo,
-kad mokomosios maisos saknis yra visai kita. Savos maisos rezimas ir zymos `v0.1`-`v0.4`
-nepakeisti, o esami 2 darbo testai po pakeitimo praeina 73 / 73.
+2 darbe pridetas atskiras rezimas `grandine.exe --bitcoin` (zyma `a3-merkle`). Jis skaiciuoja
+tikra Bitcoin Merkle sakni ir parodo, kad su mano mokomaja maisa ta pati saknis yra visai kita.
+Senas rezimas ir zymos `v0.1`-`v0.4` nepakeisti, 2 darbo testai praeina 73 / 73.
 
 ```
-Bitcoin SHA256d Merkle saknis
-
 mainnet blokas 100000 : f3e94742aca4b5ef85488dc37c06c3282295ffec960994b2c0d5ac2a25a95766  sutampa
 regtest blokas 102    : 7f73e4e7fecc53148fcef7ec5997e360d03c25ad8dd1959ae2bc7b4a3627a6a9  sutampa
 
@@ -214,9 +114,8 @@ tie patys 100000 txid su myhash v0.2 : a22c878e34d932cbe732a9db08813db365fb9c584
 
 ### Apribojimai
 
-Tai saknies skaiciuotuvas, ne validatorius. Tikras konsenso kodas papildomai aptinka
-CVE-2012-2459 tipo mutacijas (dubliuotu lapu poras, kurios duoda ta pacia sakni).
-Skaiciuojama is `txid`, todel witness saknis (`wtxid`) cia neapimama.
+Programa tik skaiciuoja sakni, bet netikrina, ar blokas galioja. Saknis skaiciuojama is `txid`,
+todel witness duomenys (`wtxid`) cia neitraukiami.
 
 ---
 
@@ -293,12 +192,10 @@ python -m venv .venv
 .venv\Scripts\python -m pip freeze > requirements.txt
 ```
 
-`python-bitcoinlib` 0.12.2 modulis `bitcoin.rpc` Windows su Python 3.12 nepasileidzia: importuojant
-`bitcoin.core.key` per ctypes ieskoma senos OpenSSL bibliotekos (`libeay32`), ir importas meta
-`TypeError`. Todel RPC klientas `rpc/common.py` yra savas (apie 20 eiluciu su `urllib`): tas pats
-tinklas, tas pats katalogas, tas pats `127.0.0.1:18443` ir tas pats `regtest/.cookie`, JSON
-skaiciai skaitomi kaip `Decimal`. Is `python-bitcoinlib` naudojamas `bitcoin.core.CTransaction`,
-kuris veikia ir reikalingas serializacijai be witness.
+`python-bitcoinlib` 0.12.2 RPC dalis Windows su Python 3.12 nepasileidzia (iesko senos OpenSSL
+bibliotekos). Todel prisijungimas prie mazgo `rpc/common.py` parasytas savas, apie 20 eiluciu: tas
+pats adresas `127.0.0.1:18443` ir tas pats `regtest/.cookie` slaptazodis, sumos skaitomos tiksliai
+(`Decimal`). Is `python-bitcoinlib` naudojama transakciju serializacija.
 
 `common.run( )` klaidas pavercia aiskiu pranesimu: mazgas nepasiekiamas, timeout, RPC klaida
 (pvz. `getrawtransaction: No such mempool transaction...`), truksta failo, truksta lauko.
