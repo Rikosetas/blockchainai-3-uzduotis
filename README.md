@@ -95,9 +95,21 @@ Laukiama reiksme is `bitcoin-cli -chain=main getblockheader <bloko 100000 hash>`
 Is viso: 11 | praejo: 11 | nepraejo: 0
 ```
 
+| Ka tikrina | Testas | Eilute |
+|---|---|---|
+| 1 lapas | "1 lapas yra pats saknis" | [77](merkle/src/app/main/main.cpp#L77) |
+| 2 lapai | "2 lapai: SHA256d( a \|\| b )", palyginama su `bc::bitcoin_hash` tiesiogiai | [84](merkle/src/app/main/main.cpp#L84) |
+| 3 lapai | "3 lapai: neporinis poruojamas su kopija" | [95](merkle/src/app/main/main.cpp#L95) |
+| 5 lapai | "5 lapu: sutampa su atskaita", palyginama su atskira funkcija `reference_root` | [105](merkle/src/app/main/main.cpp#L105) |
+| Netinkamas hex ilgis | "netinkamas hex ilgis atmetamas" | [121](merkle/src/app/main/main.cpp#L121) |
+| Ne hex simboliai | "ne hex simboliai atmetami" | [136](merkle/src/app/main/main.cpp#L136) |
+| Lapu sukeitimas | "sukeitus lapu tvarka saknis pasikeicia" | [143](merkle/src/app/main/main.cpp#L143) |
+| Pakeistas lapas | "pakeitus lapa saknis pasikeicia" | [151](merkle/src/app/main/main.cpp#L151) |
+| Blokas 100000 | "vidine tvarka" ir "RPC merkleroot" | [158](merkle/src/app/main/main.cpp#L158), [161](merkle/src/app/main/main.cpp#L161) |
+| Savas regtest blokas su coinbase ir mokejimu | "regtest blokas 102: coinbase + mokejimas", saknis `7f73e4e7...` sutampa su `getblock` `merkleroot` | [171](merkle/src/app/main/main.cpp#L171) |
+
 5 lapu atvejis lyginamas su atskirai parasyta paprasta realizacija (`reference_root`), kad klaida
-nepasisleptu. Paskutinis testas naudoja 2 dalyje sukurta bloka: jo coinbase ir mokejimo txid duoda
-sakni `7f73e4e7...`, kuri sutampa su `getblock` `merkleroot`.
+nepasisleptu: ta pati klaida dviejose skirtingose realizacijose vienodai nepasikartotu.
 
 ### Integracija i 2 darba
 
